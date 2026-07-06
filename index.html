@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>aiabc100 - AI Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+
+  :root {
+    --text: #f0f0f0;
+    --muted: #a0a0a0;
+    --accent: #7dd3fc;
+    --card-bg: rgba(255,255,255,.06);
+    --border: rgba(255,255,255,.1);
+  }
+
+  html { scroll-behavior: smooth }
+
+  body {
+    font-family: "Source Serif 4", "Source Serif Pro", "Noto Serif SC", "Songti SC", Georgia, "Times New Roman", serif;
+    color: var(--text);
+    line-height: 1.7;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1.5rem;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* Animated gradient background */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background: linear-gradient(135deg, #0a0a1a, #1a0a2e, #0a1628, #0e2a1e, #1a0a1a);
+    background-size: 400% 400%;
+    animation: gradientShift 20s ease infinite;
+  }
+
+  @keyframes gradientShift {
+    0%   { background-position: 0% 50% }
+    25%  { background-position: 100% 25% }
+    50%  { background-position: 100% 50% }
+    75%  { background-position: 0% 75% }
+    100% { background-position: 0% 50% }
+  }
+
+  /* Subtle noise texture overlay */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    opacity: .03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+
+  .container {
+    max-width: 640px;
+    width: 100%;
+    animation: fadeUp .8s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px) }
+    to   { opacity: 1; transform: translateY(0) }
+  }
+
+  /* Avatar */
+  .avatar {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #7dd3fc, #a78bfa, #f472b6);
+    background-size: 200% 200%;
+    animation: avatarGradient 6s ease infinite;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 4px 32px rgba(125,211,252,.2);
+  }
+
+  @keyframes avatarGradient {
+    0%,100% { background-position: 0% 50% }
+    50%     { background-position: 100% 50% }
+  }
+
+  /* Typography */
+  h1 {
+    font-size: clamp(1.75rem, 5vw, 2.25rem);
+    font-weight: 700;
+    letter-spacing: -.01em;
+    margin-bottom: .25rem;
+  }
+
+  .role {
+    font-size: 1rem;
+    color: var(--accent);
+    font-weight: 400;
+    font-style: italic;
+    margin-bottom: 1.5rem;
+  }
+
+  .bio {
+    font-size: 1.05rem;
+    color: var(--muted);
+    margin-bottom: 2.5rem;
+    max-width: 540px;
+  }
+
+  /* Divider */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+    margin: 0 0 2rem;
+  }
+
+  /* Social links */
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+  }
+
+  .link {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .6rem 1.2rem;
+    border-radius: 999px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    text-decoration: none;
+    font-size: .925rem;
+    font-weight: 400;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: border-color .2s, transform .2s, box-shadow .2s, background .2s;
+  }
+
+  .link:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(125,211,252,.15);
+    background: rgba(255,255,255,.1);
+  }
+
+  .link svg {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+    flex-shrink: 0;
+  }
+
+  /* Footer */
+  footer {
+    margin-top: auto;
+    padding-top: 3rem;
+    font-size: .8rem;
+    color: var(--muted);
+    opacity: .5;
+  }
+
+  @media (max-width: 480px) {
+    body { padding: 1.5rem 1rem }
+    .links { justify-content: center }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="avatar">A</div>
+
+  <h1>aiabc100</h1>
+  <p class="role">AI Engineer</p>
+
+  <p class="bio">
+    专注于人工智能与机器学习领域，致力于将前沿 AI 技术研究转化为实际可用的产品方案。相信智能技术正在重塑每一个行业，期待用代码搭建未来与现实之间的桥梁。
+  </p>
+
+  <div class="divider"></div>
+
+  <div class="links">
+    <!-- GitHub -->
+    <a href="#" class="link" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M12 .5C5.37.5 0 5.78 0 12.29c0 5.21 3.43 9.64 8.2 11.21.6.11.82-.25.82-.56v-1.96c-3.34.72-4.04-1.56-4.04-1.56-.55-1.37-1.34-1.74-1.34-1.74-1.09-.73.08-.72.08-.72 1.2.09 1.84 1.22 1.84 1.22 1.07 1.81 2.81 1.29 3.5.99.11-.77.42-1.29.76-1.59-2.66-.3-5.46-1.29-5.46-5.74 0-1.27.46-2.31 1.22-3.12-.12-.3-.53-1.48.12-3.08 0 0 1-.32 3.28 1.2a11.19 11.19 0 016.02 0c2.2-1.52 3.27-1.2 3.27-1.2.66 1.6.25 2.78.12 3.08.76.81 1.22 1.85 1.22 3.12 0 4.46-2.81 5.44-5.47 5.73.43.37.82 1.1.82 2.22v3.29c0 .31.21.68.83.56C20.57 21.92 24 17.5 24 12.29 24 5.78 18.63.5 12 .5z"/></svg>
+      GitHub
+    </a>
+    <!-- Twitter / X -->
+    <a href="#" class="link" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+      Twitter
+    </a>
+    <!-- LinkedIn -->
+    <a href="#" class="link" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+      LinkedIn
+    </a>
+    <!-- Email -->
+    <a href="mailto:aiabc100@example.com" class="link">
+      <svg viewBox="0 0 24 24"><path d="M1.5 8a2 2 0 012-2h17a2 2 0 012 2v8a2 2 0 01-2 2h-2.7a.993.993 0 01-.17.015H7.37a.993.993 0 01-.17-.015h-2.7a2 2 0 01-2-2V8zm5.32 3.72L1.5 6.12V8.014l5.32-4.288zM22.5 6.12l-5.32 5.6V6.12zM16.68 17.985h4.32V16.07l-5.32-4.288zM7.32 16.07l-4.32.015v1.9h4.32zM4.8 14.17l5.52-4.44 5.52 4.44H4.8z"/></svg>
+      Email
+    </a>
+  </div>
+</div>
+
+<footer>
+  &copy; 2026 aiabc100
+</footer>
+
+</body>
+</html>
